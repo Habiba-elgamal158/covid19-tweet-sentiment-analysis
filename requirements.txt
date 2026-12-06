@@ -1,13 +1,8 @@
---extra-index-url https://download.pytorch.org/whl/cpu
 streamlit
 tensorflow
-transformers
-torch
-datasets
 numpy
 pandas
 scikit-learn
 nltk
 emoji
 contractions
-matplotlib
