@@ -17,7 +17,11 @@ from nltk.stem import WordNetLemmatizer
 import tensorflow as tf
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
-SAVE_DIR = "saved_models"
+# Look for the saved files in "saved_models/" next to app.py, or next to app.py itself
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+SAVE_DIR = os.path.join(APP_DIR, "saved_models")
+if not os.path.exists(os.path.join(SAVE_DIR, "keras_tokenizer.pkl")):
+    SAVE_DIR = APP_DIR
 BERT_DIR = os.path.join(SAVE_DIR, "bert_sentiment_model")
 
 for resource in ["punkt", "punkt_tab", "stopwords", "wordnet", "omw-1.4"]:
@@ -75,6 +79,11 @@ def load_artifacts():
         )
     return tokenizer, encoder, config, models
 
+
+if not os.path.exists(os.path.join(SAVE_DIR, "keras_tokenizer.pkl")):
+    st.error("Model files not found. Upload the saved_models folder (keras_tokenizer.pkl, "
+             "label_encoder.pkl, sequence_config.json, lstm_model.keras, rnn_model.keras) to the repo.")
+    st.stop()
 
 tokenizer, encoder, config, models = load_artifacts()
 class_names = list(encoder.classes_)
