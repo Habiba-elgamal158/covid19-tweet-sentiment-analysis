@@ -113,7 +113,7 @@ if st.button("Predict"):
         st.warning("Please enter some text.")
     else:
         label, probs = predict(model_name, text)
-        icon = {"Negative": "😠", "Neutral": "😐", "Positive": "😊"}.get(label, "")
+        icon = {"Negative", "Neutral", "Positive"}.get(label, "")
         st.subheader(f"Prediction: {label} {icon}")
         st.metric("Confidence", f"{probs.max():.2%}")
         st.bar_chart(pd.DataFrame({"Probability": probs}, index=class_names))
