@@ -16,7 +16,6 @@ from nltk.stem import WordNetLemmatizer
 
 import tensorflow as tf
 from tensorflow.keras.preprocessing.sequence import pad_sequences
-from transformers import pipeline
 
 SAVE_DIR = "saved_models"
 BERT_DIR = os.path.join(SAVE_DIR, "bert_sentiment_model")
@@ -69,6 +68,7 @@ def load_artifacts():
             models[name] = tf.keras.models.load_model(path)
 
     if os.path.exists(BERT_DIR):
+        from transformers import pipeline  # only needed when the BERT model is available
         models["DistilBERT"] = pipeline(
             "text-classification", model=BERT_DIR, top_k=None,
             truncation=True, max_length=128,
@@ -91,8 +91,6 @@ def predict(model_name, text):
         probs = models[model_name].predict(padded, verbose=0)[0]
     return class_names[int(np.argmax(probs))], probs
 
-
-# ---------- UI ----------
 st.set_page_config(page_title="Tweet Sentiment Analyzer", page_icon="💬")
 st.title("💬 COVID-19 Tweet Sentiment Analyzer")
 st.write("Classify a tweet as **Negative**, **Neutral** or **Positive**.")
