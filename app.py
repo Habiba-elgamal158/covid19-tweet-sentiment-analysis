@@ -100,6 +100,7 @@ def predict(model_name, text):
         probs = models[model_name].predict(padded, verbose=0)[0]
     return class_names[int(np.argmax(probs))], probs
 
+
 st.set_page_config(page_title="Tweet Sentiment Analyzer", page_icon="💬")
 st.title("💬 COVID-19 Tweet Sentiment Analyzer")
 st.write("Classify a tweet as **Negative**, **Neutral** or **Positive**.")
@@ -113,7 +114,7 @@ if st.button("Predict"):
         st.warning("Please enter some text.")
     else:
         label, probs = predict(model_name, text)
-        icon = {"Negative", "Neutral", "Positive"}.get(label, "")
+        icon = {"Negative": "😠", "Neutral": "😐", "Positive": "😊"}.get(label, "")
         st.subheader(f"Prediction: {label} {icon}")
         st.metric("Confidence", f"{probs.max():.2%}")
         st.bar_chart(pd.DataFrame({"Probability": probs}, index=class_names))
