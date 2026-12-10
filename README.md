@@ -113,7 +113,7 @@ The full results table is in [`results/evaluation_results.csv`](results/evaluati
 
 The fine-tuned DistilBERT model (~268 MB) is too large for GitHub, so the live app runs the LSTM and Simple RNN models.
 
-📦 **Download the full saved models archive (including DistilBERT):**
+ **Download the full saved models archive (including DistilBERT):**
 [Google Drive](https://drive.google.com/file/d/1oJJWtxqozgo87XsakVQLgFfFfOQLrgza/view?usp=sharing)
 
 After extracting the archive, copy the `saved_models/bert_sentiment_model/` folder next to `app.py`. The app adds DistilBERT to the dropdown automatically.
@@ -139,4 +139,12 @@ The notebook was run on Google Colab with a T4 GPU.
 
 ## Streamlit App
 
-Enter a tweet, choose a model, and click **Predict** to get the predicted sentiment, the confidence score and the probability of each class.
+Enter a tweet, choose a model, and click **Predict** to get the predicted sentiment, the confidence score and the probability of each class. The app also shows the evaluation results table of all three models.
+
+### Prediction
+
+![App prediction](images/app_screenshot.png)
+
+### Class probabilities and model evaluation results
+
+![Class probabilities and evaluation table](images/app_probabilities.png)
