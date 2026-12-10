@@ -102,8 +102,8 @@ The full results table is in [`evaluation_results.csv`](results/evaluation_resul
 ├── sequence_config.json                 
 ├── lstm_model.keras                     
 ├── rnn_model.keras                      
-├── images/                              
-└──evaluation_results.csv
+├── evaluation_results.csv                              
+└──images/
                
 ```
 
