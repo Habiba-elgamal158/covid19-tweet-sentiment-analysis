@@ -55,7 +55,7 @@ Weighted averages on a stratified 20% test split (8,232 tweets).
 | LSTM | 0.85 | 0.77 | 0.85 |
 | DistilBERT | 0.92 | 0.87 | 0.92 |
 
-The full results table is in [`results/evaluation_results.csv`](results/evaluation_results.csv).
+The full results table is in [`evaluation_results.csv`](results/evaluation_results.csv).
 
 ### Confusion Matrices
 
@@ -94,17 +94,17 @@ The full results table is in [`results/evaluation_results.csv`](results/evaluati
 ## Project Structure
 
 ```
-├── Sentiment_Analysis_LSTM_BERT.ipynb   # full pipeline: EDA, preprocessing, training, evaluation, saving
-├── app.py                               # Streamlit app
-├── requirements.txt                     # dependencies
-├── keras_tokenizer.pkl                  # saved Keras tokenizer
-├── label_encoder.pkl                    # saved LabelEncoder
-├── sequence_config.json                 # max_len and padding settings
-├── lstm_model.keras                     # trained LSTM
-├── rnn_model.keras                      # trained Simple RNN
-├── images/                              # confusion matrices and training curves
-└── results/
-    └── evaluation_results.csv           # model comparison table
+├── Sentiment_Analysis_LSTM_BERT.ipynb   
+├── app.py                               
+├── requirements.txt                     
+├── keras_tokenizer.pkl                  
+├── label_encoder.pkl                    
+├── sequence_config.json                 
+├── lstm_model.keras                     
+├── rnn_model.keras                      
+├── images/                              
+└──evaluation_results.csv
+               
 ```
 
 ---
